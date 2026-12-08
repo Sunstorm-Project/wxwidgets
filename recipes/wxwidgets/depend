@@ -1,0 +1,19 @@
+P SSTlsolc  libsolcompat
+P SSTlstdc  libstdcxx
+P SSTzlib   zlib
+P SSTlpng   libpng
+P SSTjpeg   libjpeg
+P SSTexpat  expat (transitive via fontconfig)
+P SSTliconv libiconv (transitive via glib)
+P SSTgtxt   gettext (transitive via glib)
+P SSTlibfi  libffi (transitive via glib)
+P SSTglib   glib
+P SSTpixm   pixman (transitive via cairo)
+P SSTft2    freetype2
+P SSTfcfg   fontconfig
+P SSTxrnd   libxrender
+P SSTxft    libxft (gates pangoxft)
+P SSTfbd    fribidi
+P SSThbz    harfbuzz
+P SSTcairo  cairo
+P SSTpango  pango (provides pangoxft for wx unicode mode)

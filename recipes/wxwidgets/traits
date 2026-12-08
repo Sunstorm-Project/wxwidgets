@@ -1,0 +1,7 @@
+pkg_code=SSTwxwd
+display_name=wxWidgets
+description=Cross-platform GUI toolkit (X11/wxUniversal backend, monolithic, static)
+category=libraries
+homepage=https://www.wxwidgets.org/
+
+expected_outputs=library,headers
