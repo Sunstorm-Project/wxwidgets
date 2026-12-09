@@ -30,6 +30,11 @@ wx_cv_sizeof_wchar_t=4
 wx_cv_var_timezone=timezone
 ac_cv_func_setpgrp_void=yes
 ac_cv_sys_file_offset_bits=no
+# SPARC Solaris uses big-endian byte order.
+ac_cv_c_bigendian=yes
+# Solaris 7 lacks these libc entry points. Use wxWidgets' wide-string fallbacks.
+ac_cv_func_wcscasecmp=no
+ac_cv_func_wcsncasecmp=no
 CACHE
 
     # Solaris 7 X11 lives under /usr/openwin (not /usr/include/X11).
