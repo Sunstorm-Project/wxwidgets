@@ -1,6 +1,6 @@
 PKG=SSTwxwd
 NAME=wxWidgets - cross-platform GUI toolkit (X11/wxUniversal build)
-VERSION=3.0.5
+VERSION=3.4.0
 ARCH=sparc
 CATEGORY=application
 BASEDIR=/

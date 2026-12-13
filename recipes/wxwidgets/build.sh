@@ -1,7 +1,7 @@
 PKG_CODE="SSTwxwd"
-VERSION="3.0.5"
+VERSION="3.4.0"
 URL="https://github.com/wxWidgets/wxWidgets/releases/download/v${VERSION}/wxWidgets-${VERSION}.tar.bz2"
-SHA256="8aacd56b462f42fb6e33b4d8f5d40be5abc3d3b41348ea968aa515cc8285d813"
+SHA256="e23668b201f7be4379db70006e307414657a1739300c3720f5915947533031f9"
 
 build_wxwidgets() {
     banner "Building: wxWidgets ${VERSION}"
@@ -42,6 +42,9 @@ CACHE
     local x11_include="${SYSROOT}/usr/openwin/include"
     local x11_lib="${SYSROOT}/usr/openwin/lib"
 
+    # Keep GCC tuning options intact when wx-config deduplicates flags.
+    local wx_cflags="${COMMON_CFLAGS//--param /--param=}"
+    local wx_cxxflags="${COMMON_CXXFLAGS:-$COMMON_CFLAGS}"
     log "  Configuring wxWidgets (X11/wxUniversal backend)..."
     "${source_directory}/configure" \
         --host="${TARGET}" \
@@ -53,7 +56,6 @@ CACHE
         --with-x11 \
         --enable-universal \
         --enable-monolithic \
-        --enable-unicode \
         --disable-shared \
         --with-libpng=sys \
         --with-libjpeg=sys \
@@ -61,7 +63,6 @@ CACHE
         --without-libtiff \
         --without-libxpm \
         --without-libnotify \
-        --without-libsdl \
         --without-opengl \
         --without-expat \
         --without-regex \
@@ -88,8 +89,8 @@ CACHE
         STRIP="${STRIP}" \
         NM="${NM}" \
         CPPFLAGS="${COMMON_CPPFLAGS} -I${x11_include}" \
-        CFLAGS="${COMMON_CFLAGS}" \
-        CXXFLAGS="${COMMON_CXXFLAGS:-${COMMON_CFLAGS}}" \
+        CFLAGS="$wx_cflags" \
+        CXXFLAGS="${wx_cxxflags//--param /--param=}" \
         LDFLAGS="${COMMON_LDFLAGS} -L${x11_lib}" \
         LIBS="${COMMON_LIBS}" \
         > "${LOGS}/wxwidgets-configure.log" 2>&1 \
@@ -106,6 +107,16 @@ CACHE
         log "  wxWidgets install FAILED"
         return 1
     }
+
+    # wx-config runs on Solaris. Keep the target paths and native compiler
+    # names when reporting the flags applications need.
+    local config_file
+    for config_file in "${staging_destination}${PREFIX}"/lib/wx/config/*; do
+        test -f "$config_file" || return 1
+        # The static library needs pthread after the archive on Solaris.
+        sed -i -e '/^ldlibs_base=/s/"$/ -lpthread -R\/opt\/sst\/lib"/' \
+            -e "s|${SYSROOT}/|/|g" -e "s|${CROSS_PREFIX}/bin/${TARGET}-||g" "$config_file" || return 1
+    done
 
     # Stage libs/headers/wx-config into the sysroot so downstream
     # packages (a future MUSHclient port, etc.) find them.

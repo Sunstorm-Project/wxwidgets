@@ -17,3 +17,4 @@ P SSTfbd    fribidi
 P SSThbz    harfbuzz
 P SSTcairo  cairo
 P SSTpango  pango (provides pangoxft for wx unicode mode)
+P SSTcurl  libcurl (wx-config link flags)
